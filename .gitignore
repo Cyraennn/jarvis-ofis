@@ -1,0 +1,8 @@
+veri/
+*.tmp
+.env*
+*anahtar*
+calisanlar/*/ofis-ciktilari/
+calisanlar/*/profil.md
+calisanlar/*/bilgi.md
+JarvisOfis.exe

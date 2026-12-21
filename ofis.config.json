@@ -1,0 +1,819 @@
+{
+  "ofis": {
+    "ad": "Jarvis Ofis",
+    "port": 4747,
+    "ayniAndaGorev": 1,
+    "godotYolu": "..\\..\\Godot_v4.8-stable_win64.exe"
+  },
+  "openrouter": {
+    "adres": "https://openrouter.ai/api/v1",
+    "anahtarDosyasi": ".openrouter_anahtar"
+  },
+  "gemini": {
+    "adres": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "anahtarDosyasi": ".gemini_anahtar",
+    "modeller": [
+      "gemini/gemini-helium",
+      "gemini/gemini-3.8-flash",
+      "gemini/gemini-3.6-flash",
+      "gemini/gemini-4-hydrogen"
+    ],
+    "istekSuresiMs": 90000
+  },
+  "genelMudur": {
+    "ad": "Jarvis",
+    "modeller": [
+      "gemini/gemini-helium",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "recursive/flint-v1.1:free",
+      "gemini/gemini-4-hydrogen",
+      "z-ai/glm-5.3:free",
+      "google/gemma-4-26b-a4b-it:free"
+    ],
+    "karakter": "male-e"
+  },
+  "varsayilan": {
+    "modeller": [
+      "nvidia/nemotron-3.5-super-vl:free",
+      "gemini/gemini-helium",
+      "recursive/flint-v1.1:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "gemini/gemini-4-hydrogen",
+      "z-ai/glm-5.3:free",
+      "prime-intellect/intellect-4:free",
+      "google/gemma-4-31b-it:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "maxTur": 20,
+    "zamanAsimiDk": 15,
+    "denetimZamanAsimiDk": 5
+  },
+  "ekipler": [
+    {
+      "id": "yonetim",
+      "ad": "Yönetim"
+    },
+    {
+      "id": "kazanc",
+      "ad": "Kazanç"
+    },
+    {
+      "id": "oyun",
+      "ad": "Oyun"
+    },
+    {
+      "id": "yazilim",
+      "ad": "Yazılım"
+    },
+    {
+      "id": "youtube",
+      "ad": "YouTube"
+    },
+    {
+      "id": "okul",
+      "ad": "Okul"
+    }
+  ],
+  "calisanlar": [
+    {
+      "id": "planlama",
+      "ad": "Planlamacı",
+      "ekip": "yonetim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\planlama",
+      "aciklama": "Haftalık çalışma planı, iş sıralaması ve büyük bir işi adımlara bölme. İşin kendisini yapmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-b",
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "haftalık plan",
+        "plan yap"
+      ]
+    },
+    {
+      "id": "veronica",
+      "ad": "Veronica",
+      "ekip": "yonetim",
+      "rol": "denetci",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\veronica",
+      "aciklama": "Çalışanların çıktısını denetler.",
+      "yetki": "okur",
+      "komutlar": [],
+      "mcp": {},
+      "denetim": false,
+      "takmaAd": "",
+      "rutinler": [],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "karakter": "female-d"
+    },
+    {
+      "id": "ozet",
+      "ad": "Özetçi",
+      "ekip": "yonetim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\ozet",
+      "aciklama": "Uzun metni, yazışmayı ya da eklenen belgeyi özetler; yapılacakları, tarihleri ve kararları çıkarır. Ders notu ve konu anlatımı yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-g",
+      "renk": 0.45,
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "özetle",
+        "özet çıkar"
+      ]
+    },
+    {
+      "id": "karar",
+      "ad": "Karar Danışmanı",
+      "ekip": "yonetim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\karar",
+      "aciklama": "İki ya da daha çok seçeneği karşılaştırır, artı ve eksileri yazar, öneri sunar (\"hangisini seçeyim\"). Haftalık plan ve iş ilanı incelemesi yapmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-f",
+      "renk": 0.55,
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "hangisini seç",
+        "karşılaştır"
+      ]
+    },
+    {
+      "id": "teklif",
+      "ad": "Teklif Yazarı",
+      "ekip": "kazanc",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\teklif",
+      "aciklama": "Yapıştırılan iş ilanına (yazılım, okul/matematik, YouTube) teklif taslağı, süre ve fiyat önerisi yazar. İşin kendisini yapmaz.",
+      "yetki": "yazar",
+      "komutlar": [],
+      "mcp": {},
+      "denetim": true,
+      "korunan": [
+        "profil.md"
+      ],
+      "takmaAd": "",
+      "rutinler": [],
+      "kaynaklar": [
+        "profil.md"
+      ],
+      "karakter": "male-d",
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "teklif yaz",
+        "teklif hazırla"
+      ]
+    },
+    {
+      "id": "ilan",
+      "ad": "İlan Analisti",
+      "ekip": "kazanc",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\ilan",
+      "aciklama": "Yapıştırılan iş ilanını inceler: gerçek iş yükü, riskler, dolandırıcılık belirtileri, girilir mi girilmez mi. Teklif metni yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-c",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "ilan incele",
+        "ilan uygun"
+      ]
+    },
+    {
+      "id": "musteri",
+      "ad": "Müşteri Temsilcisi",
+      "ekip": "kazanc",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\musteri",
+      "aciklama": "Müşteriyle yazışma için mesaj ve yanıt taslağı yazar: soru yanıtı, gecikme, fiyat itirazı, teslim ve ödeme hatırlatması. İlana teklif yazmaz, mesaj göndermez.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-b",
+      "renk": 0.6,
+      "kaynaklar": [
+        "profil.md"
+      ],
+      "korunan": [
+        "profil.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "müşteri mesaj",
+        "müşteri cevap",
+        "müşteri yanıt"
+      ]
+    },
+    {
+      "id": "tanitim",
+      "ad": "Tanıtım Yazarı",
+      "ekip": "kazanc",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\tanitim",
+      "aciklama": "XLICEYN yazılım şirketi için hizmet tanıtımı, web sitesi metni ve sosyal medya paylaşımı yazar. İlana teklif, YouTube metni ve kod yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-e",
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "renk": 0.3,
+      "kelimeler": [
+        "instagram paylaşım",
+        "tanıtım yaz",
+        "tanıtım metn"
+      ]
+    },
+    {
+      "id": "oyun",
+      "ad": "Oyun Geliştirici",
+      "ekip": "oyun",
+      "klasor": "C:\\projeler\\oyun-projesi",
+      "aciklama": "Zaman Kaçkını adlı Godot oyununda GDScript ve sahne üzerinde hata düzeltir, küçük özellik ekler, kodu açıklar.",
+      "yetki": "yazar",
+      "komutlar": [],
+      "mcp": {},
+      "denetim": true,
+      "kod": true,
+      "takmaAd": "",
+      "rutinler": [],
+      "korunan": [
+        "project.godot"
+      ],
+      "kaynaklar": [
+        "project.godot"
+      ],
+      "karakter": "male-a",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "id": "tasarim",
+      "ad": "Oyun Tasarımcısı",
+      "ekip": "oyun",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\tasarim",
+      "aciklama": "Zaman Kaçkını için bölüm, bulmaca, görev, denge ve mekanik fikri yazar. Kod yazmaz, oyun dosyalarını değiştirmez.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-a",
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "bulmaca",
+        "bölüm tasarla"
+      ]
+    },
+    {
+      "id": "hikaye",
+      "ad": "Hikâye Yazarı",
+      "ekip": "oyun",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\hikaye",
+      "aciklama": "Zaman Kaçkını için diyalog, karakter konuşması, not ve hafıza parçası metni önerir. Bölüm ve bulmaca tasarlamaz, kod yazmaz, oyun dosyalarını değiştirmez.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-e",
+      "renk": 0.5,
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "diyalog",
+        "kerem konuş",
+        "vera konuş"
+      ]
+    },
+    {
+      "id": "testci",
+      "ad": "Oyun Testçisi",
+      "ekip": "oyun",
+      "klasor": "C:\\projeler\\oyun-projesi",
+      "aciklama": "Zaman Kaçkını'nın kodunu okuyup hata arar, elle denenecek test planı ve hata raporu verir. Oyun dosyasını değiştirmez, hatayı düzeltmez.",
+      "yetki": "okur",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "worker",
+      "kaynaklar": [
+        "project.godot"
+      ],
+      "korunan": [
+        "project.godot"
+      ],
+      "tanimKlasoru": "C:\\JarvisOfis\\calisanlar\\testci",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "test plan",
+        "oyun incele"
+      ]
+    },
+    {
+      "id": "yazilim",
+      "ad": "Yazılımcı",
+      "ekip": "yazilim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\yazilim",
+      "aciklama": "Sıfırdan küçük program, betik, bot ya da kod parçası yazar (Python, JavaScript, C#). Web sayfası, mobil uygulama ve Godot oyunu yapmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-g",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "python betik",
+        "python program",
+        "python bot"
+      ]
+    },
+    {
+      "id": "hata",
+      "ad": "Hata Avcısı",
+      "ekip": "yazilim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\hata",
+      "aciklama": "Yapıştırılan kodu ya da önceki adımın kodunu inceler: hata, güvenlik açığı, eksik durum. Test senaryosu yazar. Yeni özellik yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-f",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "kod incele",
+        "kod hata"
+      ]
+    },
+    {
+      "id": "web",
+      "ad": "Web Tasarımcısı",
+      "ekip": "yazilim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\web",
+      "aciklama": "HTML, CSS ve JavaScript ile web sayfası, açılış sayfası ve arayüz yazar. Python betiği, bot ve mobil uygulama yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-d",
+      "renk": 0.55,
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "web site yap",
+        "web sayfa yap",
+        "açılış sayfa yap",
+        "html sayfa"
+      ]
+    },
+    {
+      "id": "mobil",
+      "ad": "Mobil Geliştirici",
+      "ekip": "yazilim",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\mobil",
+      "aciklama": "Flutter ve Android için ekran, widget ve uygulama kodu yazar, Flutter hatasını açıklar. Web sayfası ve masaüstü betiği yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-a",
+      "renk": 0.55,
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "flutter",
+        "android ekran"
+      ]
+    },
+    {
+      "id": "senaryo",
+      "ad": "Senarist",
+      "ekip": "youtube",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\senaryo",
+      "aciklama": "YouTube uzun video senaryosu, giriş cümlesi ve çekim listesi yazar. Shorts metni, başlık ve açıklama yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-f",
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "video senaryo",
+        "youtube senaryo"
+      ]
+    },
+    {
+      "id": "yayin",
+      "ad": "Başlık ve SEO",
+      "ekip": "youtube",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\yayin",
+      "aciklama": "YouTube başlığı, küçük resim yazısı, açıklama, etiket ve bölüm zamanları hazırlar. Senaryo yazmaz, video yüklemez.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-b",
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "başlık yaz",
+        "video başlık",
+        "küçük resim",
+        "video açıklama"
+      ]
+    },
+    {
+      "id": "shorts",
+      "ad": "Shorts Yazarı",
+      "ekip": "youtube",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\shorts",
+      "aciklama": "YouTube Shorts ve Reels için en fazla 60 saniyelik dikey video metni ve çekim akışı yazar. Uzun video senaryosu ve başlık yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-a",
+      "renk": 0.6,
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "shorts yaz",
+        "reels yaz",
+        "shorts metn",
+        "reels metn"
+      ]
+    },
+    {
+      "id": "analiz",
+      "ad": "Kanal Analisti",
+      "ekip": "youtube",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\analiz",
+      "aciklama": "Yapıştırılan YouTube istatistiklerini yorumlar, video fikirlerini puanlayıp sıralar, içerik takvimi önerir. Senaryo ve başlık yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-c",
+      "renk": 0.5,
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "video izlen",
+        "istatistik yorumla",
+        "fikir puanla"
+      ]
+    },
+    {
+      "id": "ders",
+      "ad": "Ders Asistanı",
+      "ekip": "okul",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\ders",
+      "aciklama": "Matematik dışındaki ders konularını anlatır, ders notu özetler, sınava çalışma planı hazırlar. Sunum ve matematik çözümü yapmaz; ödevi Sezai yerine yapmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-e",
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "ders not",
+        "ders anlat",
+        "konu anlat"
+      ]
+    },
+    {
+      "id": "soru",
+      "ad": "Soru Yazarı",
+      "ekip": "okul",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\soru",
+      "aciklama": "Matematik ve diğer dersler için çözümlü soru, test, çalışma kâğıdı ve etkinlik hazırlar. Konu anlatmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-c",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "soru hazırla",
+        "soru yaz",
+        "test hazırla",
+        "çalışma kağıdı",
+        "çalışma kâğıdı"
+      ]
+    },
+    {
+      "id": "matematik",
+      "ad": "Matematik Öğretmeni",
+      "ekip": "okul",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\matematik",
+      "aciklama": "Matematik konusunu anlatır ve verilen matematik sorusunu adım adım çözer. Yeni soru ya da test hazırlamaz, matematik dışındaki dersi anlatmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "male-b",
+      "modeller": [
+        "gemini/gemini-helium",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "renk": 0.4,
+      "kelimeler": [
+        "denklem",
+        "matematik",
+        "türev",
+        "integral"
+      ]
+    },
+    {
+      "id": "sunum",
+      "ad": "Sunum Hazırlayıcı",
+      "ekip": "okul",
+      "klasor": "C:\\JarvisOfis\\calisanlar\\sunum",
+      "aciklama": "Sunum için slayt slayt metin, konuşma notu ve görsel önerisi yazar. Ders notu, konu anlatımı ve web sayfası yazmaz.",
+      "yetki": "yazar",
+      "denetim": true,
+      "takmaAd": "",
+      "karakter": "female-c",
+      "renk": 0.55,
+      "kaynaklar": [
+        "bilgi.md"
+      ],
+      "korunan": [
+        "bilgi.md"
+      ],
+      "modeller": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "gemini/gemini-helium",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "gemini/gemini-4-hydrogen",
+        "z-ai/glm-5.3:free",
+        "prime-intellect/intellect-4:free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "kelimeler": [
+        "sunum",
+        "slayt"
+      ]
+    }
+  ],
+  "yasakKlasorler": [
+    "C:\\Users\\KULLANICI\\.ssh",
+    "C:\\Users\\KULLANICI\\AppData",
+    "C:\\Users\\KULLANICI\\Documents"
+  ]
+}

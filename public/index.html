@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ofis-anahtar" content="__ANAHTAR__">
+<title>Jarvis Ofis</title>
+<style nonce="__NONCE__">
+:root{--zemin:#071016;--panel:#0c1920;--panel2:#10222b;--cizgi:#1d3a46;--yazi:#dbe9ee;--soluk:#8aa5b0;--cam:#4fd8eb;--sari:#f2c14e;--kirmizi:#ff7a70;--yesil:#6fdc9a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template:auto 1fr auto/1fr minmax(340px,430px);background:var(--zemin);color:var(--yazi);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:12px 22px;border-bottom:1px solid var(--cizgi)}
+h1{margin:0;font-size:19px;font-weight:600}
+h1::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border:2px solid var(--cam);border-radius:50%}
+#limit,#baglanti{color:var(--soluk);font-size:13px}
+#baglanti{margin-left:auto}
+#baglanti.kopuk{color:var(--kirmizi)}
+main{overflow:auto;padding:20px 22px}
+.ekip{margin-bottom:26px}
+.ekip h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--soluk);display:flex;align-items:center;gap:12px}
+.ekip h2::after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.kart{background:var(--panel);border:1px solid var(--cizgi);border-radius:4px;padding:14px 16px;min-height:104px}
+.kart.canli{border-color:var(--cam);background:var(--panel2)}
+.kart.hata{border-color:var(--kirmizi)}
+.kart.onay{border-color:var(--sari)}
+.ust{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.kart strong{font-size:16px;font-weight:600}
+.rozet{font-size:13px;white-space:nowrap;color:var(--soluk)}
+.rozet::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor}
+.rozet.calisiyor,.rozet.yonlendiriliyor,.rozet.denetimde{color:var(--cam)}
+.rozet.onay,.rozet.sirada{color:var(--sari)}
+.rozet.bitti{color:var(--yesil)}
+.rozet.hata{color:var(--kirmizi)}
+.satir{margin-top:12px;font:13px/1.4 Consolas,monospace;color:var(--cam);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:18px}
+aside{grid-row:2/4;grid-column:2;border-left:1px solid var(--cizgi);display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel)}
+[role=tablist]{display:flex;border-bottom:1px solid var(--cizgi)}
+[role=tabpanel]{overflow:auto;padding:14px 16px;flex:1}
+[hidden]{display:none!important}
+.uye{padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.uye p{margin:3px 0;color:var(--soluk);font-size:14px}
+#p-akis{font:13px/1.55 Consolas,monospace}
+.olay{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:2px 0;overflow-wrap:anywhere}
+.olay time{color:var(--soluk)}
+.olay b{font-weight:600;color:var(--cam)}
+.olay.red{color:var(--kirmizi)}
+details.gorev{border:1px solid var(--cizgi);border-radius:4px;margin-bottom:10px;background:var(--zemin)}
+details.gorev>summary{cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;list-style:none}
+summary .metin{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+summary small{grid-column:1/-1;color:var(--soluk);font-size:13px}
+.govde{padding:0 12px 12px}
+.govde h3{font-size:14px;margin:14px 0 4px}
+.govde pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13.5px/1.55 "Segoe UI",sans-serif;background:var(--panel);border:1px solid var(--cizgi);border-radius:3px;padding:10px;max-height:380px;overflow:auto}
+.not{margin:6px 0;padding-left:10px;border-left:2px solid var(--sari);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.not.kotu{border-color:var(--kirmizi)}
+.not.iyi{border-color:var(--yesil)}
+.dugmeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,select,textarea{font:inherit;color:var(--yazi);background:var(--panel2);border:1px solid var(--cizgi);border-radius:3px;padding:7px 12px}
+button{cursor:pointer}
+button:hover{border-color:var(--cam)}
+button.ana{background:var(--cam);color:#04222a;border-color:var(--cam);font-weight:600}
+button.dur{border-color:var(--kirmizi);color:var(--kirmizi)}
+button:disabled{opacity:.5;cursor:default}
+[role=tab]{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--soluk);padding:12px 6px}
+[role=tab][aria-selected=true]{color:var(--yazi);border-color:var(--cam)}
+:focus-visible{outline:2px solid var(--cam);outline-offset:2px}
+[role=tab]:focus-visible{outline-offset:-3px}
+#kutu{grid-column:1;border-top:1px solid var(--cizgi);padding:14px 22px;display:grid;gap:10px;background:var(--panel)}
+textarea{width:100%;height:76px;resize:vertical;background:var(--zemin)}
+.alt{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.alt .bosluk{flex:1}
+#mesaj{font-size:14px;color:var(--kirmizi)}
+.bos{color:var(--soluk)}
+@media(max-width:860px){
+  body{height:auto;grid-template:none/1fr}
+  aside,#kutu,header{grid-column:1;grid-row:auto}
+  aside{border-left:0;border-top:1px solid var(--cizgi)}
+  [role=tabpanel]{max-height:70vh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .kart.canli .rozet::before{animation:nabiz 1.4s ease-in-out infinite}
+}
+@keyframes nabiz{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header><h1 id="ad">Jarvis Ofis</h1><span id="limit"></span><button type="button" id="oda">3D odayı aç</button><span id="baglanti" role="status">bağlanıyor</span></header>
+<main id="ofis"></main>
+<form id="kutu">
+  <textarea id="metin" aria-label="Görev" placeholder="Görevi yaz ya da ilanı yapıştır (Ctrl+Enter ile gönder)"></textarea>
+  <div class="alt">
+    <label>Kime: <select id="hedef"><option value="otomatik">Otomatik</option></select></label>
+    <label title="Veronica denetlemez; daha az istek harcar"><input type="checkbox" id="hizli"> Hızlı</label>
+    <label>Dosya ekle: <input type="file" id="dosya" multiple accept=".pdf,.docx,.pptx,.txt,.md,.csv"></label>
+    <label><input type="checkbox" id="demo"> Demo (istek harcamaz)</label>
+    <span id="mesaj" role="alert"></span><span class="bosluk"></span>
+    <button class="ana" id="gonder">Görevi ver</button>
+  </div>
+</form>
+<aside>
+  <div role="tablist">
+    <button role="tab" type="button" id="t-ekip" aria-controls="p-ekip" aria-selected="false">Ekip</button>
+    <button role="tab" type="button" id="t-akis" aria-controls="p-akis" aria-selected="false">Canlı akış</button>
+    <button role="tab" type="button" id="t-gorev" aria-controls="p-gorev" aria-selected="true">Görevler</button>
+  </div>
+  <div role="tabpanel" id="p-ekip" aria-labelledby="t-ekip" hidden></div>
+  <div role="tabpanel" id="p-akis" aria-labelledby="t-akis" hidden></div>
+  <div role="tabpanel" id="p-gorev" aria-labelledby="t-gorev"></div>
+</aside>
+<script nonce="__NONCE__">
+'use strict';
+const $ = (s) => document.querySelector(s);
+const anahtar = $('meta[name=ofis-anahtar]').content;
+const ADLAR = { bosta: 'Boşta', sirada: 'Sırada', yonlendiriliyor: 'Yönlendiriyor', calisiyor: 'Çalışıyor', denetimde: 'Denetimde', onay: 'Onay bekliyor', bitti: 'Bitti', hata: 'Hata', durduruldu: 'Durduruldu' };
+const CANLI = ['yonlendiriliyor', 'calisiyor', 'denetimde'];
+let durum = null;
+const acik = new Set();
+// Bütün metinler textContent ile basılır; model çıktısı hiçbir zaman HTML olarak yorumlanmaz.
+function el(etiket, sinif, metin, ...cocuk) {
+  const e = document.createElement(etiket);
+  if (sinif) e.className = sinif;
+  if (metin != null) e.textContent = metin;
+  e.append(...cocuk.filter(Boolean));
+  return e;
+}
+const rozet = (d) => el('span', 'rozet ' + d, ADLAR[d] || d);
+const isim = (id) => (durum && durum.calisanlar.find((c) => c.id === id) || {}).ad || (id === 'ofis' ? 'Ofis' : id);
+const sayi = (n) => n.toLocaleString('tr-TR');
+function sure(ms) { const s = Math.max(0, Math.round(ms / 1000)); return s < 60 ? s + ' sn' : Math.floor(s / 60) + ' dk ' + (s % 60) + ' sn'; }
+
+async function post(yol, govde) {
+  const r = await fetch(yol, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ofis-Anahtar': anahtar }, body: JSON.stringify(govde || {}) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.hata || 'İstek başarısız.');
+  return j;
+}
+const mesaj = (m) => { $('#mesaj').textContent = m || ''; };
+
+function cizOfis() {
+  $('#ofis').replaceChildren(...durum.ekipler.map((e) => {
+    const k = el('div', 'kartlar');
+    for (const c of durum.calisanlar.filter((x) => x.ekip === e.id)) {
+      const ek = CANLI.includes(c.durum) ? ' canli' : ['hata', 'onay'].includes(c.durum) ? ' ' + c.durum : '';
+      const kart = el('article', 'kart' + ek, null, el('div', 'ust', null, el('strong', '', c.ad), rozet(c.durum)), el('div', 'satir', c.satir));
+      kart.lastChild.title = c.satir;
+      k.append(kart);
+    }
+    return el('section', 'ekip', null, el('h2', '', e.ad), k);
+  }));
+}
+function cizEkip() {
+  $('#p-ekip').replaceChildren(...durum.calisanlar.map((c) => el('div', 'uye', null, el('strong', '', c.ad), el('p', '', c.aciklama),
+    el('p', '', `Yetki: ${c.yetki}. Model: ${c.model}.${c.denetci || c.yonlendirici ? '' : ' Denetim: ' + (c.denetim ? 'açık' : 'kapalı') + '.'}`))));
+}
+function dugme(metin, sinif, is) { const b = el('button', sinif, metin); b.type = 'button'; b.onclick = () => is(b); return b; }
+function denetimCiz(v, x) {
+  v.append(el('h3', '', 'Veronica' + (x.model ? ' (' + x.model + ')' : '')), el('p', 'not' + (x.karar === 'GEÇTİ' ? ' iyi' : ''), [x.karar + ': ' + x.ozet, ...x.bulgular.map((b) => '• ' + b)].join('\n')));
+  for (const k of x.kanitlar) {
+    v.append(el('p', 'not ' + (k.dogrulandi ? 'iyi' : 'kotu'), `${k.dogrulandi ? 'Kanıt doğrulandı' : 'Kanıt DOĞRULANAMADI'}: ${k.dosya.split(/[\\/]/).pop()}:${k.satir}\n"${k.alinti}"`));
+  }
+}
+function cizGorev(g) {
+  const d = el('details', 'gorev');
+  d.dataset.id = g.id; d.open = acik.has(g.id);
+  const t = g.token, kim = g.adimlar.map((a) => isim(a.calisan)).join(' → ') || (g.hedef === 'otomatik' ? 'Otomatik' : isim(g.hedef));
+  const ozet = el('small', '', [g.demo ? 'DEMO' : '', kim, g.baslangic ? sure((g.bitis || Date.now()) - g.baslangic) : ''].filter(Boolean).join(', '));
+  d.append(el('summary', '', null, el('span', 'metin', g.metin), rozet(g.durum), ozet));
+  d.ontoggle = () => { if (d.isConnected) d.open ? acik.add(g.id) : acik.delete(g.id); };
+  const v = el('div', 'govde', null, el('h3', '', 'Görev'), el('pre', '', g.metin));
+  if (g.ozet) v.append(el('p', 'not', 'Jarvis: ' + g.ozet));
+  if (g.hata) v.append(el('p', 'not kotu', g.hata));
+  for (const u of g.uyarilar) v.append(el('p', 'not', u));
+  g.adimlar.forEach((a, i) => {
+    if (g.adimlar.length > 1) v.append(el('h3', '', `${i + 1}. adım: ${isim(a.calisan)}`), el('pre', '', a.gorev));
+    if (a.rapor) v.append(el('h3', '', 'Rapor' + ((a.modeller || []).length ? ' (' + a.modeller.map((m) => m.split('/').pop().replace(':free', '')).join(', ') + ')' : '')), el('pre', '', a.rapor));
+    if (a.yedek) v.append(el('p', 'not', `Değişmeden önceki hali yedekte: ${a.yedek.dosyalar.join(', ')}\n${a.yedek.klasor}`));
+    for (const u of a.uyarilar || []) v.append(el('p', 'not', u));
+    for (const r of a.redler || []) v.append(el('p', 'not kotu', 'Reddedilen araç: ' + r));
+    if (a.denetim) denetimCiz(v, a.denetim);
+    else if (a.durum === 'bitti') v.append(el('p', 'not', 'Denetim kapalı: Veronica bu çıktıya bakmadı.'));
+  });
+  if (!g.demo) v.append(el('h3', '', 'Kullanım'), el('div', 'bos', `${sayi(g.istek || 0)} istek. Token: girdi ${sayi(t.girdi)}, çıktı ${sayi(t.cikti)}, önbellek ${sayi(t.onbellekOkuma)}`));
+  const b = el('div', 'dugmeler');
+  if (['sirada', ...CANLI].includes(g.durum)) b.append(dugme('Durdur', 'dur', (x) => { x.disabled = true; post(`/api/gorev/${g.id}/durdur`).catch((e) => mesaj(e.message)); }));
+  else if (g.durum === 'onay' && g.adimlar.length) b.append(dugme('Kabul et', '', () => post(`/api/gorev/${g.id}/kabul`).catch((e) => mesaj(e.message))));
+  if (g.bitis) b.append(dugme('Metni kutuya al', '', () => { $('#metin').value = g.metin; $('#metin').focus(); }));
+  v.append(b); d.append(v);
+  return d;
+}
+function cizGorevler() {
+  const p = $('#p-gorev');
+  // Metin seçiliyken yeniden çizip seçimi bozma.
+  const sec = getSelection();
+  if (sec && !sec.isCollapsed && p.contains(sec.anchorNode)) return false;
+  const ust = p.scrollTop, icler = {};
+  p.querySelectorAll('details[open]').forEach((d) => { icler[d.dataset.id] = [...d.querySelectorAll('pre')].map((x) => x.scrollTop); });
+  p.replaceChildren(...(durum.gorevler.length ? durum.gorevler.map(cizGorev) : [el('p', 'bos', 'Henüz görev yok. Kutuya bir görev yaz ya da önce demoyu dene.')]));
+  p.scrollTop = ust;
+  for (const [id, s] of Object.entries(icler)) p.querySelectorAll(`details[data-id="${id}"] pre`).forEach((x, i) => { x.scrollTop = s[i] || 0; });
+  return true;
+}
+function satirEkle(o) {
+  const p = $('#p-akis'), altta = p.scrollHeight - p.scrollTop - p.clientHeight < 40;
+  const s = el('span');
+  s.append(el('b', '', isim(o.kim)), ' ' + (o.demo ? '(demo) ' : '') + o.metin);
+  p.append(el('div', 'olay' + (/^(REDDEDİLDİ|UYARI)/.test(o.metin) ? ' red' : ''), null, el('time', '', new Date(o.zaman).toLocaleTimeString('tr-TR')), s));
+  while (p.children.length > 300) p.firstChild.remove();
+  if (altta) p.scrollTop = p.scrollHeight;
+}
+let sonGorevler = '', sonEkip = '';
+function uygula(d) {
+  durum = d;
+  $('#ad').textContent = document.title = d.ofis;
+  $('#limit').textContent = d.uyari || (d.hak ? `Bugün kalan ücretsiz istek: ${d.hak.kalan} / ${d.hak.sinir}` : `Bugün ${d.istek} ücretsiz istek`) + (d.gemini ? ', Gemini yedekte' : '');
+  cizOfis();
+  const e = d.calisanlar.map((c) => c.id + c.ad + c.model + c.denetim).join();
+  if (e !== sonEkip) {
+    sonEkip = e; cizEkip();
+    const h = $('#hedef'), eski = h.value;
+    h.replaceChildren(new Option('Otomatik', 'otomatik'), ...d.ekipler.map((e) => {
+      const grup = document.createElement('optgroup');
+      grup.label = e.ad;
+      grup.append(...d.calisanlar.filter((c) => c.ekip === e.id && !c.denetci && !c.yonlendirici).map((c) => new Option(c.ad, c.id)));
+      return grup;
+    }).filter((x) => x.children.length));
+    h.value = eski || 'otomatik';
+  }
+  const g = JSON.stringify(d.gorevler);
+  if (g !== sonGorevler && cizGorevler()) sonGorevler = g;
+}
+document.addEventListener('selectionchange', () => { if (durum && getSelection().isCollapsed) uygula(durum); });
+
+const kaynak = new EventSource('/api/akis');
+let kopmustu = false;
+kaynak.addEventListener('durum', (e) => uygula(JSON.parse(e.data)));
+kaynak.addEventListener('gecmis', (e) => { $('#p-akis').replaceChildren(); JSON.parse(e.data).forEach(satirEkle); });
+kaynak.addEventListener('satir', (e) => satirEkle(JSON.parse(e.data)));
+// Kopma sonrası sunucu yeniden başlamış, anahtar değişmiş olabilir. Yazılmış metin varsa sayfa kendiliğinden yenilenmez.
+kaynak.onopen = () => {
+  const b = $('#baglanti'); b.className = ''; b.textContent = 'bağlı';
+  if (!kopmustu) return;
+  if ($('#metin').value) mesaj('Bağlantı yenilendi. Metnini kopyalayıp sayfayı yenile.'); else location.reload();
+};
+kaynak.onerror = () => { kopmustu = true; const b = $('#baglanti'); b.className = 'kopuk'; b.textContent = 'bağlantı koptu'; };
+
+const sekmeler = [...document.querySelectorAll('[role=tab]')];
+function sekmeSec(t) {
+  for (const s of sekmeler) {
+    const x = s === t;
+    s.setAttribute('aria-selected', x); s.tabIndex = x ? 0 : -1;
+    $('#' + s.getAttribute('aria-controls')).hidden = !x;
+  }
+  if (t.id === 't-akis') $('#p-akis').scrollTop = 1e9;
+}
+sekmeler.forEach((t, i) => {
+  t.onclick = () => sekmeSec(t);
+  t.onkeydown = (e) => { const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (y) { const s = sekmeler[(i + y + 3) % 3]; sekmeSec(s); s.focus(); } };
+});
+sekmeSec($('#t-gorev'));
+$('#oda').onclick = () => { mesaj(''); post('/api/oda').catch((e) => mesaj(e.message)); };
+$('#metin').onkeydown = (e) => { if (e.key === 'Enter' && e.ctrlKey) $('#kutu').requestSubmit(); };
+$('#kutu').onsubmit = async (e) => {
+  e.preventDefault(); mesaj(''); $('#gonder').disabled = true;
+  try {
+    const ekler = [];
+    for (const f of $('#dosya').files) {
+      if (f.size > 20e6) throw new Error(`${f.name} çok büyük (en fazla 20 MB).`);
+      const url = await new Promise((r, x) => { const o = new FileReader(); o.onload = () => r(o.result); o.onerror = () => x(new Error(`${f.name} okunamadı.`)); o.readAsDataURL(f); });
+      ekler.push(await post('/api/ek', { ad: f.name, icerik: url.slice(url.indexOf(',') + 1) }));
+    }
+    const g = await post('/api/gorev', { metin: $('#metin').value, hedef: $('#hedef').value, demo: $('#demo').checked, hizli: $('#hizli').checked, ekler });
+    $('#dosya').value = '';
+    acik.add(g.id); $('#metin').value = ''; sekmeSec($('#t-gorev')); sonGorevler = ''; uygula(durum);
+  } catch (h) { mesaj(h.message); } finally { $('#gonder').disabled = false; }
+};
+</script>
+</body>
+</html>
